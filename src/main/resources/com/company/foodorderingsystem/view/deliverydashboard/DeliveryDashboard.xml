@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Delivery Dashboard">
+
+    <data>
+        <collection id="ordersDc" class="com.company.foodorderingsystem.entity.Order">
+            <loader id="ordersDl" maxResults="5"/>
+        </collection>
+    </data>
+
+    <layout classNames="deliverydash-grid">
+        <!-- Orders DataGrid -->
+        <dataGrid id="ordersTable"
+                  dataContainer="ordersDc"
+                  width="95%"
+                  height="50%"
+                  columnReorderingAllowed="true"
+                  classNames="deliverydash-grid">
+            <columns >
+                <column property="id" header="Order ID"/>
+                <column property="foodItem.name" header="Food Item"/>
+                <column property="quantity" header="Quantity"/>
+                <column property="status" header="Status"/>
+                <column property="createdDate" header="Created Date"/>
+            </columns>
+        </dataGrid>
+
+        <!-- Pagination -->
+        <hbox id="paginationPanel" spacing="true">
+            <simplePagination id="pagination" dataLoader="ordersDl"/>
+        </hbox>
+    </layout>
+</view>

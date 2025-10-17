@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      focusComponent="usernameField"
+      title="Register">
+    <layout spacing="true" padding="true" alignItems="CENTER" justifyContent="CENTER">
+
+        <textField id="usernameField" label="Username" required="true"/>
+        <passwordField id="passwordField" label="Password" required="true"/>
+        <textField id="emailField" label="Email" required="true"/>
+
+        <button id="registerBtn" text="Register" themeNames="primary"/>
+        <button id="cancelBtn" text="Cancel"/>
+
+    </layout>
+</view>

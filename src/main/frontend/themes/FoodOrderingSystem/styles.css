@@ -1,0 +1,103 @@
+@import url('FoodOrderingSystem.css');
+@import url('view/main-view.css');
+@import url('view/main-view-top-menu.css');
+@import url('view/login-view.css');
+
+.menuheader {
+    font-size: 20px;       /* or any size you prefer */
+    font-weight: bold;     /* makes the text bold */
+    color: #333;           /* optional: dark gray text */
+
+}
+
+/* Center the main layout vertically & horizontally */
+.center-layout {
+    height: 100vh; /* full viewport height */
+    display: flex;
+    justify-content: center; /* horizontal center */
+    align-items: center;     /* vertical center */
+    background-color: #f0f2f5; /* light background */
+    width:80%;
+}
+
+/* Registration form card style */
+.registration-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Optional: spacing between fields */
+.registration-card > * {
+    margin-bottom: 15px;
+}
+
+/* Button style */
+#registerBtn {
+    background-color: #007bff;
+    color: white;
+    border-radius: 6px;
+}
+#registerBtn:hover {
+    background-color: #0056b3;
+}
+.form-title {
+    display: block;        /* Inline-block label ko visible banata hai */
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.AdminDash
+{
+  background-color:purple;
+  color:white;
+   font-weight: bold;
+
+}
+
+.cancel-button {
+    background-color: #e74c3c; /* red */
+    color: white;
+    border: none;
+    border-radius
+}
+
+.cancel-button:hover {
+    background-color: #c0392b; /* dark red on hover */
+}
+.deliverydash
+{
+border-radius:15px;
+}
+
+
+/* Apply to the entire grid */
+.deliverydash-grid {
+    --vaadin-grid-row-height: 50px; /* Row height */
+}
+
+/* Style header of a specific column */
+.deliverydash-grid [part~="header-cell"]:nth-child(2) {
+    background-color: #f0f8ff;
+    font-weight: bold;
+}
+
+/* Style cells of a specific column (e.g., Food Item column) */
+.deliverydash-grid [part~="cell"]:nth-child(2) {
+    color: #2a7ae2;
+    font-style: italic;
+}
+#formTitle {
+    font-size: 32px;
+    font-weight: bold;
+   color:black;
+    text-align: center;
+    margin-bottom: 15px;
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu" >
+
+    <!-- 🔹 Admin menu -->
+    <menu id="application" title="msg://com.company.foodorderingsystem/menu.application.title" opened="true" classNames="AdminDash">
+        <item view="User.list" title="msg://com.company.foodorderingsystem.view.user/UserListView.title" classNames="AdminDash"/>
+        <item view="FoodItem.list" title="msg://com.company.foodorderingsystem.view.fooditem/foodItemListView.title" classNames="AdminDash"/>
+        <item view="Order_.list" title="msg://com.company.foodorderingsystem.view.order/orderListView.title" classNames="AdminDash"/>
+    </menu>
+
+</menu-config>

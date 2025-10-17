@@ -1,0 +1,49 @@
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://foodItemDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="foodItemDc"
+                  class="com.company.foodorderingsystem.entity.FoodItem">
+            <fetchPlan extends="_base"/>
+            <loader id="foodItemDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="foodItemDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+
+            <!-- Form Fields -->
+            <textField id="nameField" dataContainer="foodItemDc" property="name"/>
+            <textField id="descriptionField" dataContainer="foodItemDc" property="description"/>
+
+            <!-- Dropdowns for static values -->
+            <comboBox id="categoryField"
+                      dataContainer="foodItemDc"
+                      property="category"
+                      />
+
+            <comboBox id="availabilityField"
+                      dataContainer="foodItemDc"
+                      property="availability"
+                     />
+
+
+            <bigDecimalField id="priceField" dataContainer="foodItemDc" property="price"/>
+        </formLayout>
+
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

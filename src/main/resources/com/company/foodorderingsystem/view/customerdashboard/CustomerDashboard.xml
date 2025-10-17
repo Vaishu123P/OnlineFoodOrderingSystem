@@ -1,0 +1,84 @@
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://customerdashboard.title">
+
+    <data>
+        <collection id="foodItemsDc" class="com.company.foodorderingsystem.entity.FoodItem">
+            <loader id="foodItemsDl"/>
+        </collection>
+
+        <collection id="cartDc" class="com.company.foodorderingsystem.entity.Cart">
+            <loader id="cartDl">
+                <query><![CDATA[select c from Cart c where c.customer = :customer]]></query>
+            </loader>
+        </collection>
+
+        <collection id="ordersDc" class="com.company.foodorderingsystem.entity.Order">
+            <loader id="ordersDl">
+                <query><![CDATA[
+            select o from Order o where o.customer = :customer
+        ]]></query>
+            </loader>
+        </collection>
+
+    </data>
+
+
+    <layout spacing="false" padding="false">
+        <vbox id="rootLayout" width="100%" height="100%" spacing="false" padding="false">
+
+            <!-- Header -->
+            <!-- Header -->
+            <hbox id="header" width="100%" classNames="p-m border-bottom">
+                <span text="Customer Dashboard" classNames="menuheader"/>
+
+            </hbox>
+
+
+            <!-- Main layout -->
+            <hbox id="mainLayout" width="100%" height="100%" expand="contentArea">
+
+                <vbox id="sidebar" width="250px" height="100%" classNames="bg-contrast-5 p-m" spacing="true" padding="true">
+                    <label value="Customer Menu" styleName="h3"/>
+
+                    <button id="foodItemsBtn" text="🍽️ Food Items" width="100%"/>
+                    <button id="cartBtn" text="🛒 Cart" width="100%"/>
+                    <button id="ordersBtn" text="📦 My Orders" width="100%"/>
+
+                    <!-- This layout expands to fill space and push logoutBtn down -->
+                    <vbox id="filler" height="100%"/>
+
+                    <button id="logoutBtn" text="🚪 Logout" themeNames="error" width="100%"/>
+                </vbox>
+
+
+                <!-- Content Area -->
+                <vbox id="contentArea" width="100%" height="100%" spacing="true" padding="true">
+                    <dataGrid id="foodItemsTable"
+                              dataContainer="foodItemsDc"
+                              width="100%" height="100%">
+                        <columns>
+                            <column property="name" header="Name"/>
+                            <column property="category" header="Category"/>
+                            <column property="price" header="Price"/>
+                            <column property="availability" header="Available"/>
+                            <column property="description" header="Description"/>
+                        </columns>
+                    </dataGrid>
+
+                    <dataGrid id="cartTable"
+                              dataContainer="cartDc"
+                              width="100%" height="100%"
+                              visible="false"/>
+
+                    <dataGrid id="ordersTable"
+                              dataContainer="ordersDc"
+                              width="100%" height="100%"
+                              visible="false"/>
+                </vbox>
+
+            </hbox>
+        </vbox>
+    </layout>
+
+
+</view>

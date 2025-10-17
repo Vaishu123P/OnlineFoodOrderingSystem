@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="Customer Registration">
+
+    <layout classNames="center-layout">
+        <vbox id="registrationLayout" classNames="registration-card" spacing="true" padding="true" width="35%">
+
+            <h1 id="formTitle" text="Registration Form" classNames="form-title" width="100%" />
+
+            <textField id="usernameField" width="450px" placeholder="Enter username" />
+            <passwordField id="passwordField" width="450px" placeholder="Enter password"/>
+            <textField id="firstNameField" width="450px" placeholder="Enter first name"/>
+            <textField id="lastNameField" width="450px" placeholder="Enter last name"/>
+            <textField id="emailField" width="450px" placeholder="Enter email"/>
+            <textArea id="addressField" width="450px" placeholder="Enter address"/>
+
+            <hbox spacing="true" width="100%" justifyContent="CENTER" alignItems="CENTER">
+                <button id="registerBtn" text="Register" width="150px"/>
+                <button id="cancelBtn" text="Cancel" width="150px" classNames="cancel-button"/>
+            </hbox>
+
+        </vbox>
+    </layout>
+</view>

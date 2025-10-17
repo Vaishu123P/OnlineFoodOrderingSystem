@@ -1,0 +1,27 @@
+<uiAccess>
+    <view id="delivery-dashboard">
+        <permissions>
+            <allow role="delivery-role"/>
+        </permissions>
+    </view>
+
+    <view id="customer-dashboard">
+        <permissions>
+            <allow role="customer-role"/>
+        </permissions>
+    </view>
+
+    <view id="orders">
+        <permissions>
+            <allow role="admin-role"/>
+        </permissions>
+    </view>
+
+    <view id="RootRedirectView">
+        <permissions>
+            <allow role="admin-role"/>
+            <allow role="customer-role"/>
+            <allow role="delivery-role"/>
+        </permissions>
+    </view>
+</uiAccess>
